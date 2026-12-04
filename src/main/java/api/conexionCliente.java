@@ -40,7 +40,7 @@ public class conexionCliente {
         HttpClient.Builder b = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5));
         try {
             KeyStore ts = KeyStore.getInstance("PKCS12");
-            try (FileInputStream in = new FileInputStream(TRUSTSTORE)) {
+            try (FileInputStream in = new FileInputStream(utils.Rutas.resolver(TRUSTSTORE).toFile())) {
                 ts.load(in, TRUSTSTORE_PASS.toCharArray());
             }
             TrustManagerFactory tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());

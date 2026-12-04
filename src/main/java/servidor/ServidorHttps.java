@@ -21,7 +21,7 @@ public class ServidorHttps {
 
     public static void main(String[] args) throws Exception {
         int puerto = args.length > 0 ? Integer.parseInt(args[0]) : 8443;
-        String rutaKeystore = args.length > 1 ? args[1] : "certs/servidor.p12";
+        String rutaKeystore = args.length > 1 ? args[1] : utils.Rutas.resolver("certs/servidor.p12").toString();
         String pass = args.length > 2 ? args[2]
                 : System.getenv().getOrDefault("KEYSTORE_PASS", "changeit");
 
@@ -47,7 +47,7 @@ public class ServidorHttps {
         });
 
         // 3) Datos y endpoints
-        UsuarioRepositorio repo = new UsuarioRepositorio(Paths.get("usuarios.json"), "servidor");
+        UsuarioRepositorio repo = new UsuarioRepositorio(utils.Rutas.resolver("usuarios.json"), "servidor");
         PasswordHasher hasher = new PasswordHasher();
         JwtUtil jwt = new JwtUtil();
         server.createContext("/registro", new RegistroHandler(repo, hasher));

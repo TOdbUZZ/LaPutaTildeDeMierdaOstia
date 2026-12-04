@@ -386,7 +386,7 @@ public class GaleriaControl {
                     }
                 }
 
-                Path carpetaDescifrados = FileManager.crearCarpetaUsuario("Descifrados", usuario);
+                Path carpetaDescifrados = FileManager.crearCarpetaUsuario(utils.Rutas.resolver("Descifrados").toString(), usuario);
                 String nombreOriginal = nombreCifrado.replace(".aes", "");
                 File archivoDescifrado = carpetaDescifrados.resolve(nombreOriginal).toFile();
                 Files.write(archivoDescifrado.toPath(), datosDescifrados);
@@ -454,7 +454,7 @@ public class GaleriaControl {
         }
 
         listaArchivosOriginales.getItems().clear();
-        File carpetaDescifrados = new File("Descifrados/" + usuarioActual);
+        File carpetaDescifrados = utils.Rutas.resolver("Descifrados/" + usuarioActual).toFile();
         if (carpetaDescifrados.exists() && carpetaDescifrados.isDirectory()) {
             File[] descifrados = carpetaDescifrados.listFiles();
             if (descifrados != null) {
@@ -511,7 +511,7 @@ public class GaleriaControl {
         }
         detenerYLiberarAudio();
         cerrarPdf();
-        File carpetaDescifrados = new File("Descifrados/" + usuarioActual);
+        File carpetaDescifrados = utils.Rutas.resolver("Descifrados/" + usuarioActual).toFile();
         if (carpetaDescifrados.exists() && carpetaDescifrados.isDirectory()) {
             File[] copias = carpetaDescifrados.listFiles();
             if (copias != null) {

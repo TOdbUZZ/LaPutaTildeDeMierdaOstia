@@ -10,7 +10,7 @@ import api.*;
 public class ArchivosHandler extends AutenticadoHandler {
     private final UsuarioRepositorio repositorio;
     private final Gson gson = new Gson();
-    private final Path carpetasDatos = Paths.get("servidor_datos");
+    private final Path carpetasDatos = utils.Rutas.resolver("servidor_datos");
     private final Path archivoIndice = carpetasDatos.resolve("indice.json");
 
     private static class RegistroArchivo {
