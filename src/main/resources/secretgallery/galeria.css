@@ -1,0 +1,75 @@
+.button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #b520ff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-border-color: #b520ff;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-padding: 10px 20px;
+    -fx-effect: dropshadow(gaussian, #b520ff, 15, 0.2, 0, 0);
+}
+
+.button:hover {
+    -fx-background-color: #b520ff;
+    -fx-text-fill: #1e1e24;
+    -fx-effect: dropshadow(gaussian, #b520ff, 20, 0.6, 0, 0);
+    -fx-cursor: hand;
+}
+
+
+.dialog-pane {
+    -fx-background-color: #18171c;
+    -fx-border-color: #b829ff;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(184, 41, 255, 0.45), 15, 0, 0, 0);
+}
+
+/* Cabecera de la alerta */
+.dialog-pane:header .header-panel {
+    -fx-background-color: #201e26;
+    -fx-border-color: transparent transparent #b829ff transparent;
+    -fx-border-width: 1px;
+}
+
+.dialog-pane:header .header-panel .label {
+    -fx-text-fill: #e066ff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Texto del mensaje */
+.dialog-pane > .content.label {
+    -fx-text-fill: #e4e4e7;
+    -fx-font-size: 13.5px;
+    -fx-padding: 15px 20px;
+}
+
+/* Botones (Aceptar / Cancelar) */
+.dialog-pane .button-bar .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #d946ef;
+    -fx-border-color: #b829ff;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(184, 41, 255, 0.4), 8, 0, 0, 0);
+}
+
+.dialog-pane .button-bar .button:hover {
+    -fx-background-color: rgba(184, 41, 255, 0.2);
+    -fx-text-fill: #ffffff;
+}
+
+.dialog-pane .text-field {
+    -fx-background-color: #25232e;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #b829ff;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}

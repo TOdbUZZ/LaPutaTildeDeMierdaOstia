@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="14.0" prefWidth="450.0" prefHeight="530.0"
+      style="-fx-background-color: #18171c; -fx-border-color: #b829ff; -fx-border-width: 1.5;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="secretgallery.DosFAController">
+    <padding>
+        <Insets top="22" right="28" bottom="22" left="28"/>
+    </padding>
+
+    <Label fx:id="tituloLabel" text="Verificación en Dos Pasos (2FA)"
+           style="-fx-text-fill: #e066ff; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="subtituloLabel" wrapText="true" textAlignment="CENTER"
+           text="Escanea este código QR con Google Authenticator o Authy:"
+           style="-fx-text-fill: #e4e4e7; -fx-font-size: 13px;"/>
+
+    <!-- Panel QR + opción accesible sin cámara -->
+    <VBox fx:id="panelQr" alignment="CENTER" spacing="8.0">
+        <StackPane style="-fx-background-color: white; -fx-padding: 10; -fx-background-radius: 8;">
+            <ImageView fx:id="qrImageView" fitWidth="180" fitHeight="180" preserveRatio="true"
+                       accessibleText="Código QR para configurar la autenticación en dos pasos"/>
+        </StackPane>
+        <HBox alignment="CENTER" spacing="8.0">
+            <Label fx:id="secretoLabel" text="Clave manual: ---"
+                   style="-fx-text-fill: #a1a1aa; -fx-font-size: 11px;"/>
+            <Button fx:id="btnCopiarSecreto" text="Copiar clave" onAction="#copiarSecreto"
+                    style="-fx-background-color: #25232e; -fx-text-fill: #e066ff; -fx-border-color: #b829ff; -fx-border-radius: 4; -fx-background-radius: 4; -fx-font-size: 11px; -fx-padding: 3 8; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+
+    <TextField fx:id="codigoField" promptText="Código de 6 dígitos (ej. 123456)" maxWidth="240"
+               alignment="CENTER" onAction="#confirmarCodigo"
+               accessibleText="Introduce el código de 6 dígitos de tu aplicación autenticadora"
+               style="-fx-background-color: #25232e; -fx-text-fill: white; -fx-font-size: 16px; -fx-border-color: #b829ff; -fx-border-radius: 6; -fx-background-radius: 6;"/>
+
+    <Label fx:id="mensajeLabel" wrapText="true" textAlignment="CENTER"
+           style="-fx-text-fill: #ff4c4c; -fx-font-size: 12.5px;"/>
+
+    <HBox alignment="CENTER" spacing="12.0">
+        <Button fx:id="btnVolver" text="Volver" onAction="#volverAlLogin"
+                style="-fx-background-color: transparent; -fx-text-fill: #a1a1aa; -fx-border-color: #52525b; -fx-border-radius: 6; -fx-padding: 8 16; -fx-cursor: hand;"/>
+        <Button fx:id="btnConfirmar" text="Verificar y Entrar" onAction="#confirmarCodigo"
+                style="-fx-background-color: transparent; -fx-text-fill: #d946ef; -fx-border-color: #b829ff; -fx-border-width: 1.5; -fx-border-radius: 6; -fx-font-weight: bold; -fx-padding: 8 18; -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- Botón de ayuda integrada -->
+    <Button fx:id="btnAyuda" text="¿No sabes cómo configurarlo? Ver guía rápida" onAction="#mostrarAyuda2FA"
+            style="-fx-background-color: transparent; -fx-text-fill: #a1a1aa; -fx-underline: true; -fx-font-size: 12px; -fx-cursor: hand;"/>
+</VBox>

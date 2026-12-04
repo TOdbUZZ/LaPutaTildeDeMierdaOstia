@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:controller="secretgallery.GaleriaControl" stylesheets="@galeria.css" prefHeight="600.0" prefWidth="850.0" style="-fx-background-color: #1e1e24;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox alignment="CENTER" spacing="25.0" AnchorPane.topAnchor="20.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+         <children>
+
+            <!-- Título -->
+            <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Mi Galería Secreta">
+               <font>
+                  <Font name="Century Schoolbook" size="26.0" />
+               </font>
+            </Text>
+
+            <HBox alignment="CENTER" spacing="20.0">
+               <children>
+                  
+                  <!-- Archivos subidos -->
+                  <VBox spacing="10.0">
+                     <children>
+                        <Text fill="#ffffff" strokeType="OUTSIDE" strokeWidth="0.0" text="Archivos subidos:" />
+                        <ListView fx:id="listaArchivosOriginales" prefHeight="320.0" prefWidth="180.0" style="-fx-background-color: #2b2b36; -fx-control-inner-background: #2b2b36;" onMouseClicked="#clickIzq" onDragOver="#arrastrarSobre" onDragDropped="#soltarArchivo"/>
+                     </children>
+                  </VBox>
+
+                  <!-- Archivos cifrados -->
+                  <VBox spacing="10.0">
+                     <children>
+                        <Text fill="#ffffff" strokeType="OUTSIDE" strokeWidth="0.0" text="Archivos seguros:" />
+                        <ListView fx:id="listaArchivos" prefHeight="320.0" prefWidth="180.0" style="-fx-background-color: #2b2b36; -fx-control-inner-background: #2b2b36;" />
+                     </children>
+                  </VBox>
+
+                  <!-- Previsualización -->
+                  <VBox alignment="BOTTOM_CENTER">
+                     <children>
+                        <StackPane prefHeight="320.0" prefWidth="400.0" style="-fx-border-color: #555555; -fx-border-width: 2; -fx-background-color: #111115;">
+                           <children>
+                              <ImageView fx:id="visualizarImagen" fitHeight="316.0" fitWidth="396.0" pickOnBounds="true" preserveRatio="true" />
+                              <Text fx:id="textoPrevisualizacion" fill="#555555" text="Previsualización" textAlignment="CENTER" />
+
+                              <!-- controles de audio -->
+                              <VBox fx:id="panelAudio" alignment="BOTTOM_CENTER" spacing="8.0" visible="false" pickOnBounds="false">
+                                 <padding>
+                                    <Insets bottom="14.0" left="14.0" right="14.0" />
+                                 </padding>
+                                 <children>
+                                    <Label fx:id="nombreAudioLabel" textFill="#e0e0e0" style="-fx-background-color: rgba(24,23,28,0.85); -fx-padding: 4 10 4 10; -fx-background-radius: 6;" />
+                                    <HBox alignment="CENTER" spacing="12.0">
+                                       <children>
+                                          <Button fx:id="btnPlayAudio" mnemonicParsing="false" onAction="#toggleAudio" text="▶ Reproducir" />
+                                          <Button fx:id="btnStopAudio" mnemonicParsing="false" onAction="#stopAudio" text="⏹ Detener" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                              <!-- controles de PDF -->
+                              <HBox fx:id="panelPdf" alignment="BOTTOM_CENTER" spacing="12.0" visible="false" pickOnBounds="false">
+                                 <padding>
+                                    <Insets bottom="12.0" />
+                                 </padding>
+                                 <children>
+                                    <Button fx:id="btnPdfAnterior" mnemonicParsing="false" onAction="#pdfAnterior" text="◀" />
+                                    <Label fx:id="labelPaginaPdf" text="1 / 1" textFill="#e0e0e0" style="-fx-background-color: rgba(24,23,28,0.85); -fx-padding: 5 12 5 12; -fx-background-radius: 6;" />
+                                    <Button fx:id="btnPdfSiguiente" mnemonicParsing="false" onAction="#pdfSiguiente" text="▶" />
+                                 </children>
+                              </HBox>
+
+                              <!-- Spinner de carga -->
+                              <ProgressIndicator fx:id="spinnerCarga" maxHeight="65.0" maxWidth="65.0" visible="false" style="-fx-progress-color: #b829ff;" />
+                           </children>
+                        </StackPane>
+                     </children>
+                  </VBox>
+                  
+               </children>
+            </HBox>
+
+            <!-- Botones -->
+            <HBox alignment="CENTER" spacing="50.0">
+               <children>
+                  <Button fx:id="btnCargar" mnemonicParsing="false" onAction="#seleccionarArchivo" prefHeight="35.0" prefWidth="150.0" text="Cargar Archivo" />
+                  <Button fx:id="btnCifrar" mnemonicParsing="false" onAction="#cifrarArchivo" prefHeight="35.0" prefWidth="130.0" text="Cifrar" />
+                  <Button fx:id="btnDescifrar" mnemonicParsing="false" onAction="#descifrarArchivo" prefHeight="35.0" prefWidth="130.0" text="Descifrar" />
+                  <Button fx:id="btnCompartir" mnemonicParsing="false" onAction="#compartirArchivo" prefHeight="35.0" prefWidth="150.0" text="Compartir" />
+               </children>
+            </HBox>
+
+            <!-- Los iconos -->
+            <HBox alignment="CENTER" spacing="30.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="35.0" prefWidth="35.0">
+                     <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@iconos/icons8-log-out.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#papelera" prefHeight="35.0" prefWidth="35.0">
+                     <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@iconos/icons8-trash-96.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+            </HBox>
+
+            <!-- Mensaje de Error -->
+            <Label fx:id="textoError" alignment="CENTER" prefWidth="800.0" textFill="#ff4c4c">
+               <font>
+                  <Font name="Century Schoolbook" size="16.0" />
+               </font>
+            </Label>
+            
+         </children>
+      </VBox>
+
+      <!-- temporizador JWT en la esquina superior derecha -->
+      <Label fx:id="labelTemporizador" text="⏱ Sesión: 15:00" textFill="#b829ff" AnchorPane.topAnchor="16.0" AnchorPane.rightAnchor="24.0">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

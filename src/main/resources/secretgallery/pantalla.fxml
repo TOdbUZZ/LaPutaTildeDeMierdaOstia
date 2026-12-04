@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<AnchorPane fx:controller="secretgallery.LoginController" stylesheets="@pantalla.css" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #1e1e24;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox alignment="CENTER" spacing="20.0" AnchorPane.topAnchor="30.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+         <children>
+            
+            <ImageView fitHeight="90.0" fitWidth="90.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo.jpeg"/>
+               </image>
+            </ImageView> 
+
+            <Text id="title" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Secret Gallery" textAlignment="CENTER">
+               <font>
+                  <Font name="Century Schoolbook" size="45.0" />
+               </font>
+            </Text>
+
+            <VBox alignment="CENTER" spacing="15.0">
+               <children>
+                  <TextField fx:id="usuario" maxWidth="220.0" prefHeight="30.0" promptText="Usuario" />
+                  <PasswordField fx:id="password" maxWidth="220.0" prefHeight="30.0" promptText="Contraseña" />
+               </children>
+            </VBox>
+
+            <HBox alignment="CENTER" spacing="20.0">
+               <children>
+                  <Button fx:id="accederButton" onAction="#iniciarSesion" mnemonicParsing="false" prefHeight="40.0" prefWidth="140.0" text="Acceder" />
+                  <Button fx:id="registrarButton" onAction="#registrarUsuario" mnemonicParsing="false" prefHeight="40.0" prefWidth="140.0" text="Registrar" />
+               </children>
+            </HBox>
+
+            <Label fx:id="textoError" alignment="CENTER" prefWidth="400.0" textFill="#ff4c4c">
+               <font>
+                  <Font name="Century Schoolbook" size="15.0" />
+               </font>
+            </Label>
+            
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

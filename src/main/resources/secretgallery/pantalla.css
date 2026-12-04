@@ -1,0 +1,26 @@
+.root {
+    -fx-background-color: #1e1e24;
+}
+
+.button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #b520ff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-border-color: #b520ff;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-padding: 10px 25px;
+    -fx-effect: dropshadow(gaussian, #b520ff, 15, 0.2, 0, 0);
+}
+
+.button:hover {
+    -fx-background-color: #b520ff;
+    -fx-text-fill: #1e1e24;
+    -fx-effect: dropshadow(gaussian, #b520ff, 25, 0.6, 0, 0);
+    -fx-cursor: hand;
+}
+
+.list-cell {
+    -fx-text-fill: white;
+}
